@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khristian Elvin C. Partoza | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui"],
+          },
+          colors: {
+            base: {
+              50: "#f8fafc",
+              100: "#f1f5f9",
+              200: "#e2e8f0",
+              800: "#1e293b",
+              900: "#0f172a",
+            },
+            baseDark: {
+              50: "#0f172a",
+              100: "#111c31",
+              200: "#1e293b",
+              800: "#e2e8f0",
+            },
+            accent: "#0ea5e9",
+          },
+          boxShadow: {
+            subtle: "0 10px 30px -12px rgba(15, 23, 42, 0.15)",
+            subtleDark: "0 10px 30px -12px rgba(15, 23, 42, 0.35)",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --header-compact-height: 52px;
+      --section-viewport: calc(100svh - var(--header-compact-height));
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overscroll-behavior-y: none;
+    }
+
+    /* Keeps portrait screenshots consistent while preserving Tailwind utility overrides */
+    .screenshot-frame {
+      aspect-ratio: 9 / 16;
+      width: clamp(200px, 22vw, 300px);
+      max-width: 100%;
+    }
+
+    .desktop-screenshot-frame {
+      aspect-ratio: 16 / 9;
+      width: min(100%, 980px);
+      max-width: 100%;
+    }
+
+    .project-shell {
+      min-height: auto;
+      transition: transform 500ms ease, opacity 500ms ease;
+    }
+
+    .section-frame {
+      min-height: clamp(680px, 88svh, 980px);
+    }
+
+    .site-header {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.66));
+      border-color: rgba(255, 255, 255, 0.52);
+      padding-top: 0.85rem;
+      padding-bottom: 0.85rem;
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        backdrop-filter 220ms ease,
+        transform 220ms ease;
+      will-change: background-color, box-shadow;
+    }
+
+    .site-header .header-inner {
+      min-height: 68px;
+      transition: opacity 220ms ease;
+    }
+
+    .site-header .brand-block {
+      transition: transform 220ms ease, opacity 220ms ease;
+      transform-origin: top left;
+    }
+
+    .site-header .brand-kicker,
+    .site-header .brand-subtitle {
+      transition: opacity 180ms ease;
+    }
+
+    .site-header .site-nav {
+      transition: transform 220ms ease, opacity 220ms ease, gap 220ms ease;
+      transform-origin: top right;
+      column-gap: 1.25rem;
+      row-gap: 0.65rem;
+    }
+
+    .site-header.is-compact {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.32));
+      border-color: rgba(255, 255, 255, 0.42);
+      box-shadow:
+        0 18px 40px -28px rgba(15, 23, 42, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .site-header.is-compact .brand-block {
+      transform: scale(0.72);
+      opacity: 0.84;
+    }
+
+    .site-header.is-compact .brand-kicker,
+    .site-header.is-compact .brand-subtitle {
+      opacity: 0;
+    }
+
+    .site-header.is-compact .site-nav {
+      transform: scale(0.94);
+      opacity: 0.96;
+    }
+
+    .site-header.is-compact:hover .brand-block,
+    .site-header.is-compact:focus-within .brand-block {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .site-header.is-compact:hover .brand-kicker,
+    .site-header.is-compact:hover .brand-subtitle,
+    .site-header.is-compact:focus-within .brand-kicker,
+    .site-header.is-compact:focus-within .brand-subtitle {
+      opacity: 1;
+    }
+
+    .site-header.is-compact:hover .site-nav,
+    .site-header.is-compact:focus-within .site-nav {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .site-header.is-top {
+      box-shadow: none;
+    }
+
+    .dark .site-header {
+      background:
+        linear-gradient(180deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.56));
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .dark .site-header.is-compact {
+      background:
+        linear-gradient(180deg, rgba(30, 41, 59, 0.5), rgba(15, 23, 42, 0.28));
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 18px 40px -28px rgba(2, 6, 23, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-hint {
+      animation: floatHint 2.2s ease-in-out infinite;
+    }
+
+    .video-shell {
+      background:
+        radial-gradient(circle at top left, rgba(14, 165, 233, 0.18), transparent 34%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.94));
+    }
+
+    .placeholder-frame {
+      aspect-ratio: 4 / 5;
+      width: min(100%, 320px);
+    }
+
+    @keyframes floatHint {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .site-header,
+      .site-header .header-inner,
+      .project-shell,
+      .reveal,
+      .reveal.is-visible,
+      .scroll-hint {
+        animation: none;
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="bg-base-50 text-base-800 font-sans transition-colors duration-300 dark:bg-baseDark-50 dark:text-baseDark-800">
+
+
+
+  <div class="min-h-screen">
+    <!-- Header with name, title, and contact links -->
+    <header id="site-header"
+      class="site-header sticky top-0 z-50 border-b backdrop-blur dark:border-baseDark-200">
+      <div class="header-inner mx-auto flex max-w-6xl flex-col gap-6 px-6 md:flex-row md:items-center md:justify-between">
+        <div class="brand-block">
+          <p class="brand-kicker text-sm uppercase tracking-[0.3em] text-slate-400 dark:text-slate-300/80">Portfolio</p>
+          <h1 class="mt-2 text-3xl font-semibold md:text-4xl dark:text-white">Khristian Elvin C. Partoza</h1>
+          <p class="brand-subtitle mt-2 text-lg text-slate-600 dark:text-slate-300">Mobile &amp; Web Developer | Flutter &amp; Android
+          </p>
+        </div>
+        <nav class="site-nav flex flex-wrap items-center gap-5 md:gap-6 text-sm font-medium text-accent dark:text-accent/90">
+          <a class="transition hover:text-base-800 dark:hover:text-white" href="#home">Home</a>
+          <a class="transition hover:text-base-800 dark:hover:text-white" href="#pcu-maps">PCU Maps</a>
+          <a class="transition hover:text-base-800 dark:hover:text-white" href="#cfir-assistant">CFIR Assistant</a>
+          <a class="transition hover:text-base-800 dark:hover:text-white" href="#thf-system">THF System</a>
+          <a class="transition hover:text-base-800 dark:hover:text-white"
+            href="https://mail.google.com/mail/?view=cm&to=kpartoza12@gmail.com" target="_blank">Email</a>
+          <a class="transition hover:text-base-800 dark:hover:text-white" href="https://github.com/khris0215"
+            target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="transition hover:text-base-800 dark:hover:text-white"
+            href="https://www.linkedin.com/in/khristian-elvin-c-partoza-559718369/" target="_blank"
+            rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="dark:text-baseDark-800">
+      <section id="home"
+        class="project-shell relative isolate overflow-hidden bg-[radial-gradient(circle_at_top_left,_rgba(14,165,233,0.12),_transparent_30%),linear-gradient(180deg,_rgba(248,250,252,1),_rgba(236,254,255,0.9))] dark:bg-[radial-gradient(circle_at_top_left,_rgba(14,165,233,0.18),_transparent_34%),linear-gradient(180deg,_rgba(15,23,42,1),_rgba(17,24,39,0.96))]">
+        <div class="section-frame mx-auto flex max-w-6xl flex-col justify-center px-6 py-16 md:py-20">
+          <div class="grid items-center gap-12 xl:gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+            <div class="reveal space-y-8">
+              <div class="space-y-4">
+                <h2 class="max-w-3xl text-4xl font-semibold tracking-tight text-slate-900 md:text-5xl dark:text-white">
+                  Building mobile products that feel practical, polished, and worth using.
+                </h2>
+                <p class="max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                  I'm Khristian Elvin C. Partoza, a BS Information Technology graduate (June 2026) with a passion for mobile and web development. I enjoy creating software that solves real problems, from offline navigation systems and AI-assisted tools to internal reporting platforms. During my 500-hour internship with LANDBANK's Anti-Fraud Department, I gained hands-on experience developing internal solutions while strengthening my troubleshooting and technical support skills.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-4 text-sm font-medium">
+                <a href="#pcu-maps"
+                  class="rounded-full bg-accent px-6 py-3 text-white shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:bg-sky-500">
+                  View projects
+                </a>
+                <a href="https://github.com/khris0215" target="_blank" rel="noopener noreferrer"
+                  class="rounded-full border border-base-200 bg-white px-6 py-3 text-slate-700 transition hover:-translate-y-0.5 hover:border-accent hover:text-accent dark:border-baseDark-200 dark:bg-baseDark-100 dark:text-slate-200 dark:hover:text-white">
+                  GitHub profile
+                </a>
+              </div>
+
+              <div class="grid gap-3 md:grid-cols-3">
+                <div
+                  class="rounded-3xl border border-white/70 bg-white/90 p-5 shadow-subtle backdrop-blur dark:border-baseDark-200 dark:bg-baseDark-100/70 dark:shadow-subtleDark">
+                  <p class="text-xs uppercase tracking-[0.3em] text-slate-400 dark:text-slate-400/70">Project 01</p>
+                  <h3 class="mt-3 text-lg font-semibold dark:text-white">PCU Maps</h3>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Offline navigation, AR guidance, and custom campus routing.</p>
+                </div>
+                <div
+                  class="rounded-3xl border border-white/70 bg-white/90 p-5 shadow-subtle backdrop-blur dark:border-baseDark-200 dark:bg-baseDark-100/70 dark:shadow-subtleDark">
+                  <p class="text-xs uppercase tracking-[0.3em] text-slate-400 dark:text-slate-400/70">Project 02</p>
+                  <h3 class="mt-3 text-lg font-semibold dark:text-white">CFIR Assistant</h3>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Offline AI assistant using local RAG to retrieve department knowledge and improve daily workflows.</p>
+                </div>
+                <div
+                  class="rounded-3xl border border-white/70 bg-white/90 p-5 shadow-subtle backdrop-blur dark:border-baseDark-200 dark:bg-baseDark-100/70 dark:shadow-subtleDark">
+                  <p class="text-xs uppercase tracking-[0.3em] text-slate-400 dark:text-slate-400/70">Project 03</p>
+                  <h3 class="mt-3 text-lg font-semibold dark:text-white">THF Reporting System</h3>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">Internal web-based ticketing system for tracking Temporarily Held Funds and reporting case updates.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="reveal lg:justify-self-end">
+              <div
+                class="rounded-[2rem] border border-white/70 bg-white/80 p-5 shadow-[0_30px_80px_-30px_rgba(14,165,233,0.35)] backdrop-blur dark:border-baseDark-200 dark:bg-baseDark-100/70">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div class="rounded-3xl bg-slate-950 p-5 text-white">
+                    <p class="text-xs uppercase tracking-[0.3em] text-sky-300/90">Focus</p>
+                    <p class="mt-4 text-2xl font-semibold">Mobile UX</p>
+                    <p class="mt-2 text-sm text-slate-300">Building practical mobile and web applications that solve real-world problems.</p>
+                  </div>
+                  <div class="rounded-3xl bg-sky-50 p-5 dark:bg-slate-900">
+                    <p class="text-xs uppercase tracking-[0.3em] text-slate-400 dark:text-slate-400/70">Core Strengths</p>
+                    <ul class="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
+                      <li>Flutter & Android development</li>
+                      <li>Web development & system design</li>
+                      <li>IT Troubleshooting & Support</li>
+                    </ul>
+                  </div>
+                  <div class="rounded-3xl border border-base-200 p-5 dark:border-baseDark-200">
+                    <p class="text-xs uppercase tracking-[0.3em] text-slate-400 dark:text-slate-400/70">Approach</p>
+                    <p class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Building practical software by understanding the problem, creating reliable solutions, and improving usability.</p>
+                  </div>
+                  <div class="rounded-3xl border border-base-200 p-5 dark:border-baseDark-200">
+                    <p class="text-xs uppercase tracking-[0.3em] text-slate-400 dark:text-slate-400/70">Looking For</p>
+                    <p class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Entry-level roles in software development, IT support, or technical operations.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scroll-hint absolute bottom-5 left-1/2 -translate-x-1/2 text-center text-xs uppercase tracking-[0.35em] text-slate-400 dark:text-slate-400/70">
+            Scroll to view projects
+          </div>
+        </div>
+      </section>
+
+      <section id="pcu-maps" class="project-shell flex items-center bg-[linear-gradient(180deg,_rgba(240,249,255,0.7),_rgba(248,250,252,0.92))] px-6 py-12 md:py-16 dark:bg-[linear-gradient(180deg,_rgba(15,23,42,0.86),_rgba(17,24,39,0.96))]">
+        <article
+          class="section-frame reveal mx-auto grid w-full max-w-6xl gap-8 rounded-[2rem] border border-base-200 bg-white/90 p-7 shadow-subtle backdrop-blur md:p-9 xl:grid-cols-[0.92fr_1.08fr] dark:border-baseDark-200 dark:bg-baseDark-100/70 dark:shadow-subtleDark">
+          <div class="space-y-7">
+            <header class="space-y-4">
+              <p class="text-xs uppercase tracking-[0.35em] text-accent">Project 01 · PCU Maps</p>
+              <h2 class="text-3xl font-semibold tracking-tight dark:text-white">Offline navigation built for a real campus environment.</h2>
+              <p class="text-base leading-relaxed text-slate-600 dark:text-slate-300">
+                PCU Maps is an offline-first campus navigation application developed as our BSIT thesis project. As the lead developer, I built features including offline maps, custom routing, AR-assisted navigation, event management, street view, and QR code-based navigation to help students and visitors navigate the campus efficiently.
+              </p>
+            </header>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-3xl bg-sky-50 p-4 dark:bg-slate-900/80">
+                <h3 class="text-sm font-semibold uppercase tracking-[0.25em] text-slate-400 dark:text-slate-400/70">What It Solves</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Provides reliable campus navigation, location search, and route guidance without requiring a constant internet connection.</p>
+              </div>
+              <div class="rounded-3xl bg-slate-950 p-4 text-white">
+                <h3 class="text-sm font-semibold uppercase tracking-[0.25em] text-sky-300/90">Highlights</h3>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300">Offline-first navigation with custom pedestrian routing, augmented reality guidance, street view, event information, and QR-based indoor AR navigation.</p>
+              </div>
+            </div>
+
+            <div class="grid gap-4 md:grid-cols-2">
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-400/70">Key Outcomes</h3>
+                <ul class="mt-2 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+                  <li>Developed a fully functional offline campus navigation system using Flutter.</li>
+                  <li>Implemented custom routing and searchable campus points of interest.</li>
+                  <li>IIntegrated AR navigation, street view, QR navigation, and event management into a single mobile application.</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-400/70">Tech Stack</h3>
+                <ul class="mt-2 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+                  <li>Flutter</li>
+                  <li>Firebase</li>
+                  <li>OpenStreetMap</li>
+                  <li>ARCore</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="relative overflow-hidden" data-carousel>
+              <div class="flex gap-4 transition-transform duration-700 ease-out sm:gap-5 lg:gap-6" data-carousel-track>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full md:basis-[48%] lg:basis-[31%]">
+                  <div class="screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-slate-50 p-3 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-baseDark-100">
+                    <img class="h-full w-full object-contain" src="Assets/screenshots/screenshot1.jpg" alt="PCU Maps overview screen" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full md:basis-[48%] lg:basis-[31%]">
+                  <div class="screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-slate-50 p-3 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-baseDark-100">
+                    <img class="h-full w-full object-contain" src="Assets/screenshots/screenshot2.jpg" alt="PCU Maps map download prompt" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full md:basis-[48%] lg:basis-[31%]">
+                  <div class="screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-slate-50 p-3 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-baseDark-100">
+                    <img class="h-full w-full object-contain" src="Assets/screenshots/screenshot3.jpg" alt="PCU Maps waypoint list" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full md:basis-[48%] lg:basis-[31%]">
+                  <div class="screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-slate-50 p-3 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-baseDark-100">
+                    <img class="h-full w-full object-contain" src="Assets/screenshots/screenshot4.jpg" alt="PCU Maps AR overlay guide" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full md:basis-[48%] lg:basis-[31%]">
+                  <div class="screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-slate-50 p-3 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-baseDark-100">
+                    <img class="h-full w-full object-contain" src="Assets/screenshots/screenshot5.jpg" alt="PCU Maps directional arrows" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full md:basis-[48%] lg:basis-[31%]">
+                  <div class="screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-slate-50 p-3 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-baseDark-100">
+                    <img class="h-full w-full object-contain" src="Assets/screenshots/screenshot6.jpg" alt="PCU Maps indoor positioning calibration" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full md:basis-[48%] lg:basis-[31%]">
+                  <div class="screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-slate-50 p-3 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-baseDark-100">
+                    <img class="h-full w-full object-contain" src="Assets/screenshots/screenshot7.jpg" alt="PCU Maps saved routes screen" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full md:basis-[48%] lg:basis-[31%]">
+                  <div class="screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-slate-50 p-3 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-baseDark-100">
+                    <img class="h-full w-full object-contain" src="Assets/screenshots/screenshot8.jpg" alt="PCU Maps accessibility preferences" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full md:basis-[48%] lg:basis-[31%]">
+                  <div class="screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-slate-50 p-3 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-baseDark-100">
+                    <img class="h-full w-full object-contain" src="Assets/screenshots/screenshot9.jpg" alt="PCU Maps route summary screen" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+              </div>
+
+              <button class="pointer-events-auto absolute left-2 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-accent/60 bg-accent/95 text-white shadow-xl shadow-slate-900/15 transition hover:scale-105 hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:shadow-slate-900/40 md:left-4 md:h-12 md:w-12" type="button" aria-label="Previous screenshot" data-carousel-prev>
+                <span class="text-2xl font-semibold">&#8592;</span>
+              </button>
+              <button class="pointer-events-auto absolute right-2 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-accent/60 bg-accent/95 text-white shadow-xl shadow-slate-900/15 transition hover:scale-105 hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:shadow-slate-900/40 md:right-4 md:h-12 md:w-12" type="button" aria-label="Next screenshot" data-carousel-next>
+                <span class="text-2xl font-semibold">&#8594;</span>
+              </button>
+            </div>
+
+            <p class="text-center text-xs uppercase tracking-[0.35em] text-slate-400 dark:text-slate-400/70">Scroll again to continue</p>
+          </div>
+        </article>
+      </section>
+
+      <section id="cfir-assistant" class="project-shell video-shell flex items-center px-6 py-12 md:py-16 text-white">
+        <article class="section-frame reveal mx-auto grid w-full max-w-6xl items-center gap-8 xl:grid-cols-[0.52fr_1.48fr]">
+          <div class="space-y-6">
+            <header class="space-y-4">
+              <p class="text-xs uppercase tracking-[0.35em] text-sky-300/90">Project 02 · Video Showcase</p>
+              <h2 class="text-3xl font-semibold tracking-tight">Offline AI assistant for internal knowledge retrieval.</h2>
+              <p class="max-w-sm text-base leading-relaxed text-slate-300">
+                A local RAG-powered assistant built with Ollama to help department personnel quickly retrieve internal information.
+              </p>
+            </header>
+
+            <div class="grid gap-4">
+              <div class="rounded-3xl border border-white/10 bg-white/5 p-4 backdrop-blur">
+                <p class="text-xs uppercase tracking-[0.3em] text-sky-200/80">Quick view</p>
+                <p class="mt-3 text-sm leading-relaxed text-slate-300">An MVP using local RAG and Ollama to demonstrate fast, private retrieval of department knowledge.</p>
+              </div>
+            </div>
+
+            <div class="text-xs uppercase tracking-[0.35em] text-slate-400">Scroll again for the final project section</div>
+          </div>
+
+          <div class="rounded-[2rem] border border-white/10 bg-black/30 p-3 shadow-[0_25px_80px_-30px_rgba(15,23,42,0.85)] backdrop-blur xl:p-4">
+            <video class="aspect-video h-full w-full rounded-[1.5rem] bg-slate-950 object-contain" controls autoplay muted loop preload="metadata" playsinline>
+              <source src="Assets/videos/cfir assistant demo.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </article>
+      </section>
+
+      <section id="thf-system" class="project-shell flex items-center bg-[linear-gradient(180deg,_rgba(255,247,237,0.7),_rgba(255,255,255,0.94))] px-6 py-14 md:py-20 dark:bg-[linear-gradient(180deg,_rgba(30,27,75,0.55),_rgba(15,23,42,0.98))]">
+        <article
+          class="section-frame reveal mx-auto w-full max-w-6xl space-y-10 rounded-[2rem] border border-base-200 bg-white/92 p-7 shadow-subtle backdrop-blur md:p-10 dark:border-baseDark-200 dark:bg-baseDark-100/70 dark:shadow-subtleDark">
+          <header class="space-y-4">
+            <p class="text-xs uppercase tracking-[0.35em] text-accent">Project 03 · THF System</p>
+            <h2 class="text-3xl font-semibold tracking-tight dark:text-white">Ticketing and management platform with complete admin workflow. </h2>
+            <p class="max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+              This showcase focuses on desktop-first screens to present the platform structure clearly,
+              from signup and landing flow to tickets, account management, and audit tracking. This Temporarily Held Funds System was developed and deployed as an internal prototype. The department later adopted Microsoft Forms for a simpler reporting workflow.
+            </p>
+          </header>
+
+          <div class="space-y-4">
+            <div class="relative overflow-hidden rounded-[2rem] border border-base-200/80 bg-white/70 p-3 dark:border-baseDark-200 dark:bg-slate-900/40" data-carousel data-carousel-landscape>
+              <div class="flex gap-4 transition-transform duration-700 ease-out sm:gap-5 lg:gap-6" data-carousel-track>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full">
+                  <div class="desktop-screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-[linear-gradient(180deg,_#f8fafc,_#e0f2fe)] p-2 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-[linear-gradient(180deg,_#0f172a,_#0b253a)]">
+                    <img class="h-full w-full rounded-2xl object-contain" src="Assets/screenshots/thfSystem/signupPage.png" alt="THF System signup page" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full">
+                  <div class="desktop-screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-[linear-gradient(180deg,_#f8fafc,_#e0f2fe)] p-2 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-[linear-gradient(180deg,_#0f172a,_#0b253a)]">
+                    <img class="h-full w-full rounded-2xl object-contain" src="Assets/screenshots/thfSystem/landingPage.png" alt="THF System landing page" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full">
+                  <div class="desktop-screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-[linear-gradient(180deg,_#f8fafc,_#e0f2fe)] p-2 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-[linear-gradient(180deg,_#0f172a,_#0b253a)]">
+                    <img class="h-full w-full rounded-2xl object-contain" src="Assets/screenshots/thfSystem/otherData.png" alt="THF System other data page" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full">
+                  <div class="desktop-screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-[linear-gradient(180deg,_#f8fafc,_#e0f2fe)] p-2 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-[linear-gradient(180deg,_#0f172a,_#0b253a)]">
+                    <img class="h-full w-full rounded-2xl object-contain" src="Assets/screenshots/thfSystem/ticketsPage.png" alt="THF System tickets page" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full">
+                  <div class="desktop-screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-[linear-gradient(180deg,_#f8fafc,_#e0f2fe)] p-2 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-[linear-gradient(180deg,_#0f172a,_#0b253a)]">
+                    <img class="h-full w-full rounded-2xl object-contain" src="Assets/screenshots/thfSystem/accountsManagement.png" alt="THF System accounts management page" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+                <figure class="group flex w-full flex-shrink-0 justify-center basis-full">
+                  <div class="desktop-screenshot-frame flex w-full max-w-full items-center justify-center overflow-hidden rounded-[28px] border border-base-200 bg-[linear-gradient(180deg,_#f8fafc,_#e0f2fe)] p-2 shadow-subtle transition hover:-translate-y-1 hover:shadow-xl dark:border-baseDark-200 dark:bg-[linear-gradient(180deg,_#0f172a,_#0b253a)]">
+                    <img class="h-full w-full rounded-2xl object-contain" src="Assets/screenshots/thfSystem/auditTrail.png" alt="THF System audit trail page" loading="lazy" draggable="false" />
+                  </div>
+                </figure>
+              </div>
+
+              <button class="pointer-events-auto absolute left-2 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-accent/60 bg-accent/95 text-white shadow-xl shadow-slate-900/15 transition hover:scale-105 hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:shadow-slate-900/40 md:left-4 md:h-12 md:w-12" type="button" aria-label="Previous project screenshot" data-carousel-prev>
+                <span class="text-2xl font-semibold">&#8592;</span>
+              </button>
+              <button class="pointer-events-auto absolute right-2 top-1/2 z-10 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-accent/60 bg-accent/95 text-white shadow-xl shadow-slate-900/15 transition hover:scale-105 hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:shadow-slate-900/40 md:right-4 md:h-12 md:w-12" type="button" aria-label="Next project screenshot" data-carousel-next>
+                <span class="text-2xl font-semibold">&#8594;</span>
+              </button>
+            </div>
+
+            <p class="text-center text-xs uppercase tracking-[0.35em] text-slate-400 dark:text-slate-400/70">THF System screenshots</p>
+          </div>
+
+          <div class="grid gap-4 md:grid-cols-3">
+            <div class="rounded-3xl bg-sky-50 p-5 dark:bg-slate-900/70">
+              <h3 class="text-sm font-semibold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-400/70">Core Modules</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Authentication, dashboard, ticket management, account administration, and audit logging in one centralized system.</p>
+            </div>
+            <div class="rounded-3xl bg-white p-5 ring-1 ring-base-200 dark:bg-slate-900/70 dark:ring-baseDark-200">
+              <h3 class="text-sm font-semibold uppercase tracking-[0.22em] text-slate-400 dark:text-slate-400/70">UI Direction</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Desktop-focused interface with structured tables, clear navigation, and efficient workflows for administrative tasks.</p>
+            </div>
+            <div class="rounded-3xl bg-slate-950 p-5 text-white">
+              <h3 class="text-sm font-semibold uppercase tracking-[0.22em] text-sky-300/90">Outcome</h3>
+              <p class="mt-3 text-sm leading-relaxed text-slate-300">Built an internal reporting platform that streamlined ticket tracking, record management, and case monitoring.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="bg-[linear-gradient(180deg,_rgba(236,254,255,0.45),_rgba(248,250,252,1))] py-20 dark:bg-[linear-gradient(180deg,_rgba(2,6,23,0.92),_rgba(15,23,42,1))]">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="mb-8">
+            <p class="text-xs uppercase tracking-[0.3em] text-slate-400 dark:text-slate-400/70">Capabilities</p>
+            <h2 class="mt-2 text-3xl font-semibold dark:text-white">Skills and Tools</h2>
+          </div>
+          <div class="grid gap-6 md:grid-cols-3">
+          <div class="reveal rounded-2xl border border-base-200 bg-white p-6 shadow-subtle dark:border-baseDark-200 dark:bg-baseDark-100/70 dark:shadow-subtleDark">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-400/70">Languages</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li>Dart</li>
+              <li>Kotlin</li>
+              <li>Python</li>
+              <li>C#</li>
+            </ul>
+          </div>
+          <div class="reveal rounded-2xl border border-base-200 bg-white p-6 shadow-subtle dark:border-baseDark-200 dark:bg-baseDark-100/70 dark:shadow-subtleDark">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-400/70">Frameworks &amp; Tools</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li>Flutter &amp; Firebase</li>
+              <li>Android Studio</li>
+              <li>MapLibre & MBTiles</li>
+              <li>Ollama & Git</li>
+            </ul>
+          </div>
+          <div class="reveal rounded-2xl border border-base-200 bg-white p-6 shadow-subtle dark:border-baseDark-200 dark:bg-baseDark-100/70 dark:shadow-subtleDark">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-slate-400 dark:text-slate-400/70">Specialized Skills</h3>
+            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+              <li>Mobile & Web Development</li>
+              <li>Offline-first System Design</li>
+              <li>AI Prototyping with Local LLMs</li>
+              <li>IT Troubleshooting & Support</li>
+            </ul>
+          </div>
+        </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with quick contact info -->
+    <footer id="footer" class="border-t border-base-200 bg-white/80 backdrop-blur dark:border-baseDark-100 dark:bg-baseDark-50/80">
+      <div
+        class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-10 text-sm text-slate-500 dark:text-slate-400 md:flex-row md:items-center md:justify-between">
+        <span>&copy; <span id="year"></span> Khristian Elvin C. Partoza. All rights reserved.</span>
+        <div class="flex flex-wrap gap-4">
+          <a class="transition hover:text-base-800 dark:hover:text-white"
+            href="https://mail.google.com/mail/?view=cm&to=kpartoza12@gmail.com"
+            target="_blank">kpartoza12@gmail.com</a>
+
+          <a class="transition hover:text-base-800 dark:hover:text-white" href="https://github.com/khris0215"
+            target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="transition hover:text-base-800 dark:hover:text-white"
+            href="https://www.linkedin.com/in/khristian-elvin-c-partoza-559718369/" target="_blank"
+            rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Keeps the copyright year current
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const initCarousels = () => {
+      const AUTOPLAY_DELAY = 4000;
+
+      document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+        const track = carousel.querySelector("[data-carousel-track]");
+        const slides = Array.from(track?.children ?? []);
+        if (!track || !slides.length) return;
+
+        let currentIndex = 0;
+        let paused = false;
+        let autoplayId;
+
+        const prevBtn = carousel.querySelector("[data-carousel-prev]");
+        const nextBtn = carousel.querySelector("[data-carousel-next]");
+
+        const slidesPerView = () => {
+          const isLandscapeCarousel = carousel.hasAttribute("data-carousel-landscape");
+
+          if (isLandscapeCarousel) {
+            return 1;
+          }
+
+          if (window.innerWidth >= 1024) return 3;
+          if (window.innerWidth >= 768) return 2;
+          return 1;
+        };
+
+        const maxIndex = () => Math.max(slides.length - slidesPerView(), 0);
+
+        const clampIndex = (index) => {
+          const maximum = maxIndex();
+          if (maximum === 0) return 0;
+          if (index > maximum) return 0;
+          if (index < 0) return maximum;
+          return index;
+        };
+
+        const goToIndex = (index) => {
+          const target = slides[index];
+          if (!target) return;
+          const offset = target.offsetLeft;
+          track.style.transform = `translateX(-${offset}px)`;
+        };
+
+        const moveBy = (delta) => {
+          currentIndex = clampIndex(currentIndex + delta);
+          goToIndex(currentIndex);
+        };
+
+        const step = () => {
+          moveBy(1);
+        };
+
+        const startAutoplay = () => {
+          clearInterval(autoplayId);
+          autoplayId = setInterval(() => {
+            if (!paused) step();
+          }, AUTOPLAY_DELAY);
+        };
+
+        const pause = () => {
+          paused = true;
+        };
+
+        const resume = () => {
+          paused = false;
+        };
+
+        carousel.addEventListener("mouseenter", pause);
+        carousel.addEventListener("mouseleave", resume);
+        carousel.addEventListener("touchstart", pause, { passive: true });
+        carousel.addEventListener("touchend", resume);
+        carousel.addEventListener("touchcancel", resume);
+
+        const handleManual = (delta) => {
+          moveBy(delta);
+          startAutoplay();
+        };
+
+        prevBtn?.addEventListener("click", () => handleManual(-1));
+        nextBtn?.addEventListener("click", () => handleManual(1));
+
+        window.addEventListener("resize", () => {
+          const boundIndex = Math.min(currentIndex, maxIndex());
+          currentIndex = boundIndex;
+          goToIndex(currentIndex);
+        });
+
+        goToIndex(currentIndex);
+        startAutoplay();
+      });
+    };
+
+    const initRevealOnScroll = () => {
+      const reveals = document.querySelectorAll(".reveal");
+      if (!reveals.length) return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        {
+          threshold: 0.18,
+        }
+      );
+
+      reveals.forEach((element) => observer.observe(element));
+    };
+
+    const initHeaderBehavior = () => {
+      const header = document.getElementById("site-header");
+      if (!header) return;
+
+      // Use hysteresis to avoid rapid toggle loops near the top boundary.
+      const COMPACT_ENTER_THRESHOLD = 80;
+      const COMPACT_EXIT_THRESHOLD = 24;
+      let isCompact = false;
+
+      const syncHeaderState = () => {
+        const scrollY = window.scrollY;
+
+        if (!isCompact && scrollY > COMPACT_ENTER_THRESHOLD) {
+          isCompact = true;
+        } else if (isCompact && scrollY < COMPACT_EXIT_THRESHOLD) {
+          isCompact = false;
+        }
+
+        const isTop = !isCompact;
+
+        header.classList.toggle("is-top", isTop);
+        header.classList.toggle("is-compact", isCompact);
+      };
+
+      const handleScroll = () => {
+        syncHeaderState();
+      };
+
+      syncHeaderState();
+
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      window.addEventListener("resize", () => {
+        syncHeaderState();
+      });
+    };
+
+    const applySystemTheme = (mediaQuery) => {
+      if (mediaQuery.matches) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    };
+
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+    applySystemTheme(prefersDark);
+    prefersDark.addEventListener("change", applySystemTheme);
+
+    if (document.readyState === "complete") {
+      initCarousels();
+      initRevealOnScroll();
+      initHeaderBehavior();
+    } else {
+      window.addEventListener("load", () => {
+        initCarousels();
+        initRevealOnScroll();
+        initHeaderBehavior();
+      });
+    }
+  </script>
+</body>
+
+</html>
